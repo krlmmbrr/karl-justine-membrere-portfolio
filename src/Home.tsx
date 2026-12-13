@@ -22,6 +22,13 @@ import ProfileCard, {
 import { sendContactEmail } from './emailjs-config';
 import './Home.css';
 
+// Vite asset URLs: ensures local images are included in production builds.
+const PORTFOLIO_ASSETS = import.meta.glob(
+  './assets/**/*.{png,jpg,jpeg,webp,gif,svg,pdf}',
+  { eager: true, query: '?url', import: 'default' }
+) as Record<string, string>;
+
+
 /* =========================================================================
    CONSOLIDATION PASS - one page file, one stylesheet
    -------------------------------------------------------------------------
@@ -116,7 +123,7 @@ const NAV_LINKS: NavLink[] = [
    layer's own parallax overdraw still keeps every tilt/shift from
    exposing a sliver of the tile's gradient backdrop, so no gaps can
    open on any side. */
-const PROFILE_CARD_AVATAR_URL = 'src/assets/images/profile.png';
+const PROFILE_CARD_AVATAR_URL = PORTFOLIO_ASSETS['./assets/images/profile.png'];
 
 /* THE AVAILABILITY STATUS (this pass, per the brief) - the indicator is a
    SINGLE STATIC phrase now: "Available for Work" only. The former
@@ -154,7 +161,7 @@ const PROFILE_CARD_SOCIAL_LINKS: readonly ProfileCardSocialLink[] = [
 /* The resume / CV PDF the secondary "Download CV" action links to, served
    alongside the rest of the project's static assets. The action is a
    plain anchor with a `download` attribute. */
-const RESUME_URL = 'src/assets/pdf/Karl-Justine-Membrere-Resume.pdf';
+const RESUME_URL = PORTFOLIO_ASSETS['./assets/pdf/Karl-Justine-Membrere-Resume.pdf'];
 
 /* "Selected Works" button destination - the About section's action button
    scrolls to the "Selected works" showcase, which stands as its own block
@@ -179,7 +186,7 @@ const SELECTED_WORK_TARGET = 'case-study';
    changes - same h3, same measure, same type scale; the other About
    animations (the greeting's typing loop, the section reveal
    stagger) are untouched. */
-const ABOUT_STATEMENT_FIGMA_SVG = 'src/assets/svg/figma.svg';
+const ABOUT_STATEMENT_FIGMA_SVG = PORTFOLIO_ASSETS['./assets/svg/figma.svg'];
 
 /* CONTACT EMAIL - the ONE mailbox every contact surface uses.
    -------------------------------------------------------------------------
@@ -232,7 +239,7 @@ const SELECTED_PROJECTS: readonly SelectedProject[] = [
   {
     id: 'norva',
     title: 'NORVA',
-    banner: 'src/assets/banner/Norva_Banner.png',
+    banner: PORTFOLIO_ASSETS['./assets/banner/Norva_Banner.png'],
     alt: 'NORVA project banner',
     categories: ['E-commerce', 'Web Design', 'UI/UX Design'],
     description:
@@ -241,7 +248,7 @@ const SELECTED_PROJECTS: readonly SelectedProject[] = [
   {
     id: 'planty',
     title: 'Planty',
-    banner: 'src/assets/banner/Planty_Banner.png',
+    banner: PORTFOLIO_ASSETS['./assets/banner/Planty_Banner.png'],
     alt: 'Planty project banner',
     categories: ['E-commerce', 'Mobile Application Design', 'UI/UX Design'],
     description:
@@ -250,7 +257,7 @@ const SELECTED_PROJECTS: readonly SelectedProject[] = [
   {
     id: 'novaai',
     title: 'Nova AI',
-    banner: 'src/assets/banner/NOVAAI_Banner.png',
+    banner: PORTFOLIO_ASSETS['./assets/banner/NOVAAI_Banner.png'],
     alt: 'Nova AI project banner',
     categories: ['AI-Powered Chatbot', 'Mobile Application Design', 'UI/UX Design'],
     description:
@@ -259,7 +266,7 @@ const SELECTED_PROJECTS: readonly SelectedProject[] = [
   {
     id: 'music-player',
     title: 'Music Player',
-    banner: 'src/assets/banner/MusicPlayer_Banner.png',
+    banner: PORTFOLIO_ASSETS['./assets/banner/MusicPlayer_Banner.png'],
     alt: 'Music Player project banner',
     categories: ['Music Streaming', 'Web Application Design', 'Web Design', 'UI/UX Design'],
     description:
@@ -268,7 +275,7 @@ const SELECTED_PROJECTS: readonly SelectedProject[] = [
   {
     id: 'car-rental',
     title: 'Car Rental',
-    banner: 'src/assets/banner/CarRental_Banner.png',
+    banner: PORTFOLIO_ASSETS['./assets/banner/CarRental_Banner.png'],
     alt: 'Car Rental project banner',
     categories: ['Car Rental', 'Mobile Application Design', 'UI/UX Design'],
     description:
@@ -277,7 +284,7 @@ const SELECTED_PROJECTS: readonly SelectedProject[] = [
   {
     id: 'flowza',
     title: 'FLOWZA',
-    banner: 'src/assets/banner/FLOWZA_Banner.png',
+    banner: PORTFOLIO_ASSETS['./assets/banner/FLOWZA_Banner.png'],
     alt: 'FLOWZA project banner',
     categories: ['Web-Based Dashboard', 'Web Design', 'UI/UX Design'],
     description:
@@ -369,11 +376,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcome: 'Nova AI makes AI assistance more accessible through a unified mobile experience, clearer feature navigation, and convenient access to different interaction modes.',
     shots: [
-      { src: 'src/assets/interfaces/NOVAAI_SplashScreen.png', alt: 'NOVA AI Splash Screen' },
-      { src: 'src/assets/interfaces/NOVAAI_LoginScreen.png', alt: 'NOVA AI Login Screen' },
-      { src: 'src/assets/interfaces/NOVAAI_DashboardScreen.png', alt: 'NOVA AI Dashboard Screen' },
-      { src: 'src/assets/interfaces/NOVAAI_TalkScreen.png', alt: 'NOVA AI Talk Screen' },
-      { src: 'src/assets/interfaces/NOVAAI_ChatScreen.png', alt: 'NOVA AI Chat Screen' }
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NOVAAI_SplashScreen.png'], alt: 'NOVA AI Splash Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NOVAAI_LoginScreen.png'], alt: 'NOVA AI Login Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NOVAAI_DashboardScreen.png'], alt: 'NOVA AI Dashboard Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NOVAAI_TalkScreen.png'], alt: 'NOVA AI Talk Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NOVAAI_ChatScreen.png'], alt: 'NOVA AI Chat Screen' }
     ],
     shotLayout: 'mobile'
   },
@@ -418,8 +425,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcome: 'Flowza is designed to improve project visibility, simplify task tracking, and keep teams organized and aligned through a centralized dashboard.',
     shots: [
-      { src: 'src/assets/interfaces/FLOWZA_DashboardScreen1.png', alt: 'FLOWZA Dashboard Screen 1' },
-      { src: 'src/assets/interfaces/FLOWZA_DashboardScreen2.png', alt: 'FLOWZA Dashboard Screen 2' }
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/FLOWZA_DashboardScreen1.png'], alt: 'FLOWZA Dashboard Screen 1' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/FLOWZA_DashboardScreen2.png'], alt: 'FLOWZA Dashboard Screen 2' }
     ],
     shotLayout: 'web'
   },
@@ -464,11 +471,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcome: 'Planty is designed to make plant discovery more convenient, product selection clearer, and the mobile checkout experience easier to follow.',
     shots: [
-      { src: 'src/assets/interfaces/Planty_SplashScreen.png', alt: 'Planty Splash Screen' },
-      { src: 'src/assets/interfaces/Planty_HomeScreen.png', alt: 'Planty Home Screen' },
-      { src: 'src/assets/interfaces/Planty_CartScreen.png', alt: 'Planty Cart Screen' },
-      { src: 'src/assets/interfaces/Planty_ItemDetailsScreen.png', alt: 'Planty Item Details Screen' },
-      { src: 'src/assets/interfaces/Planty_QuantityScreen.png', alt: 'Planty Quantity Screen' }
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/Planty_SplashScreen.png'], alt: 'Planty Splash Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/Planty_HomeScreen.png'], alt: 'Planty Home Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/Planty_CartScreen.png'], alt: 'Planty Cart Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/Planty_ItemDetailsScreen.png'], alt: 'Planty Item Details Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/Planty_QuantityScreen.png'], alt: 'Planty Quantity Screen' }
     ],
     shotLayout: 'mobile'
   },
@@ -517,10 +524,10 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcome: 'Norva is designed to provide intuitive product browsing while presenting a modern, refined fashion brand identity.',
     shots: [
-      { src: 'src/assets/interfaces/NORVA_HomeWeb.png', alt: 'NORVA Home Web' },
-      { src: 'src/assets/interfaces/NORVA_Jacket&PantsWeb.png', alt: 'NORVA Jackets & Pants Web' },
-      { src: 'src/assets/interfaces/NORVA_NewArrivalsWeb.png', alt: 'NORVA New Arrivals Web' },
-      { src: 'src/assets/interfaces/NORVA_About&FooterWeb.png', alt: 'NORVA About & Footer Web' }
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NORVA_HomeWeb.png'], alt: 'NORVA Home Web' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NORVA_Jacket&PantsWeb.png'], alt: 'NORVA Jackets & Pants Web' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NORVA_NewArrivalsWeb.png'], alt: 'NORVA New Arrivals Web' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/NORVA_About&FooterWeb.png'], alt: 'NORVA About & Footer Web' }
     ],
     shotLayout: 'web'
   },
@@ -577,9 +584,9 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcome: 'Music Player is designed to make music discovery, playlist management, and connecting with friends more seamless and engaging.',
     shots: [
-      { src: 'src/assets/interfaces/MusicPlayer1.png', alt: 'Music Player Screen 1' },
-      { src: 'src/assets/interfaces/MusicPlayer2.png', alt: 'Music Player Screen 2' },
-      { src: 'src/assets/interfaces/MusicPlayer3.png', alt: 'Music Player Screen 3' }
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/MusicPlayer1.png'], alt: 'Music Player Screen 1' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/MusicPlayer2.png'], alt: 'Music Player Screen 2' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/MusicPlayer3.png'], alt: 'Music Player Screen 3' }
     ],
     shotLayout: 'web'
   },
@@ -628,10 +635,10 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcome: 'Car Rental is designed to make vehicle discovery more convenient, comparisons easier to follow, pickup info clearer, and the journey from selecting a car to initiating a rental more straightforward.',
     shots: [
-      { src: 'src/assets/interfaces/CarRental_SplashScreen.png', alt: 'Car Rental Splash Screen' },
-      { src: 'src/assets/interfaces/CarRental_HomeScreen.png', alt: 'Car Rental Home Screen' },
-      { src: 'src/assets/interfaces/CarRental_CarDetailsScreen.png', alt: 'Car Rental Car Details Screen' },
-      { src: 'src/assets/interfaces/CarRental_CarMapScreen.png', alt: 'Car Rental Car Map Screen' }
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/CarRental_SplashScreen.png'], alt: 'Car Rental Splash Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/CarRental_HomeScreen.png'], alt: 'Car Rental Home Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/CarRental_CarDetailsScreen.png'], alt: 'Car Rental Car Details Screen' },
+      { src: PORTFOLIO_ASSETS['./assets/interfaces/CarRental_CarMapScreen.png'], alt: 'Car Rental Car Map Screen' }
     ],
     shotLayout: 'mobile'
   }
@@ -5003,7 +5010,7 @@ const Portfolio = () => {
                 forced ratio); no other image is substituted. */}
             <figure className="portfolio-contact__media">
               <img
-                src="src/assets/images/graduation_picture.png"
+                src={PORTFOLIO_ASSETS['./assets/images/graduation_picture.png']}
                 alt="Graduation picture of Karl Justine Membrere"
                 loading="lazy"
                 draggable={false}
